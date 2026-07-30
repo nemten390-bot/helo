@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>🔫 GemSense - Tối ưu độ nhạy kéo tâm</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #0b0e1a 0%, #141a2b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .glass-card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(20, 28, 50, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 24px 20px;
+      box-shadow: 0 25px 50px -8px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 215, 100, 0.12);
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #f5e7c8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    h1 i { color: #fbbf24; font-size: 1.8rem; filter: drop-shadow(0 0 8px #fbbf2470); }
+    .sub {
+      color: #a5b4d0;
+      font-size: 0.85rem;
+      border-left: 3px solid #fbbf24;
+      padding-left: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+    .sub i { color: #fbbf24; margin-right: 4px; }
+    .search-box {
+      background: #1e2740;
+      border-radius: 60px;
+      padding: 4px 4px 4px 20px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #3a4565;
+      transition: 0.2s;
+      margin-bottom: 20px;
+      gap: 8px;
+    }
+    .search-box:focus-within { border-color: #fbbf24; box-shadow: 0 0 0 3px #fbbf2430; }
+    .search-box i { color: #8b9ac0; font-size: 1rem; }
+    .search-box input {
+      background: transparent;
+      border: none;
+      padding: 14px 10px;
+      font-size: 0.95rem;
+      color: #f0f4ff;
+      width: 100%;
+      outline: none;
+      font-weight: 500;
+    }
+    .search-box input::placeholder { color: #6e7da0; font-weight: 400; }
+    .search-box button {
+      background: #fbbf24;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #0b0e1a;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .search-box button:hover { background: #fcd34d; transform: scale(1.02); box-shadow: 0 6px 16px #fbbf2440; }
+    .result-area {
+      background: #121a2ecc;
+      border-radius: 24px;
+      padding: 20px 18px;
+      border: 1px solid #2b3657;
+      margin: 14px 0 12px;
+      transition: 0.25s;
+    }
+    .device-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f5e7c8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #33415e;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .device-name span {
+      background: #1f2a47;
+      padding: 3px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #b9c8f0;
+      border: 1px solid #3f4e73;
+    }
+    .sense-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 14px 10px;
+      margin: 18px 0 10px;
+    }
+    .sense-item {
+      background: #1b243f;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      border: 1px solid #2f3b60;
+    }
+    .sense-item .label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.8px; color: #8b9fc9; font-weight: 600; }
+    .sense-item .value { font-size: 1.5rem; font-weight: 800; color: #f5e7c8; line-height: 1.2; }
+    .sense-item .value small { font-size: 0.7rem; font-weight: 400; color: #9aadcf; margin-left: 2px; }
+    .badge-perf {
+      display: inline-block;
+      background: #2d3b60;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #b7cbff;
+      border: 1px solid #4d5f88;
+    }
+    .tuning-tip {
+      background: #0f1629;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 14px 0 6px;
+      border-left: 5px solid #fbbf24;
+    }
+    .tuning-tip h4 { color: #fbbf24; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .tuning-tip p, .tuning-tip li { color: #cad2ec; font-size: 0.9rem; line-height: 1.5; }
+    .tuning-tip ul { padding-left: 20px; margin-top: 4px; }
+    .tuning-tip ul li { list-style-type: '✨ '; padding-left: 4px; margin-bottom: 4px; }
+    .ios-guide {
+      background: #1a233e;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 12px 0 4px;
+      border: 1px solid #3f507b;
+    }
+    .ios-guide strong { color: #f5e7c8; }
+    .ios-guide ul { padding-left: 18px; margin-top: 6px; }
+    .ios-guide ul li { color: #cad2ec; font-size: 0.85rem; list-style-type: '🍎 '; padding-left: 4px; margin-bottom: 4px; }
+    .footnote {
+      color: #5f72a0;
+      font-size: 0.75rem;
+      text-align: right;
+      margin-top: 14px;
+      border-top: 1px solid #253053;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .footnote i { color: #fbbf24; }
+    .no-result { color: #b7c6ed; text-align: center; padding: 20px 10px; font-size: 1rem; }
+    .no-result i { font-size: 2.2rem; display: block; margin-bottom: 10px; color: #6d7fa8; }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .chip-list .chip {
+      background: #1f2a47;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      color: #b9c8f0;
+      border: 1px solid #3f4e73;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip-list .chip:hover { background: #2d3b60; border-color: #fbbf24; color: #fff; }
+    @media (max-width: 550px) {
+      .glass-card { padding: 16px 12px; border-radius: 28px; }
+      h1 { font-size: 1.4rem; }
+      .search-box { flex-wrap: wrap; background: transparent; padding: 0; gap: 8px; }
+      .search-box input { background: #1e2740; border-radius: 60px; padding: 12px 16px; }
+      .search-box button { width: 100%; justify-content: center; padding: 12px; }
+      .sense-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .device-name { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="glass-card">
+  <h1><i class="fas fa-crosshairs"></i> GemSense <span style="font-size:0.7rem;background:#1f2a47;padding:0 14px;border-radius:40px;color:#b9c8f0;font-weight:500;margin-left:auto;">⚡ AI tổng hợp</span></h1>
+  <div class="sub">
+    <span><i class="fas fa-microchip"></i> Tối ưu kéo tâm · không rung · nhẹ tâm</span>
+    <span><i class="fas fa-mobile-alt"></i> ADR · iOS · Redmi · IP · Realme ...</span>
+  </div>
+
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" id="deviceInput" placeholder="Nhập tên máy (VD: iPhone 12 Pro, Redmi Note 12...)" value="iPhone 12 Pro">
+    <button id="searchBtn"><i class="fas fa-bolt"></i> Lấy độ nhạy</button>
+  </div>
+
+  <div id="resultContainer" class="result-area"></div>
+
+  <div class="footnote">
+    <span><i class="fas fa-robot"></i> Gemini tổng hợp dựa trên hiệu năng toàn dòng</span>
+    <span><i class="fas fa-arrow-right"></i> DPI & trợ năng iOS hướng dẫn kèm</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ==================== DATABASE 100+ MÁY ====================
+  const SENSOR_DB = [
+    // ---- IPHONE ----
+    { name: 'iPhone 12 Pro', perf: 'cao', sense: { ads: 40, free: 54, gyro: 66, accel: 50 }, dpi: 460, ios: true, tip: 'DPI 460, tăng free look lên 56 nếu kéo chậm. Giảm gyro nếu rung.' },
+    { name: 'iPhone 12 Pro Max', perf: 'cao', sense: { ads: 38, free: 52, gyro: 64, accel: 48 }, dpi: 458, ios: true, tip: 'DPI 458, chỉnh trợ năng > tăng độ nhạy vuốt +10%.' },
+    { name: 'iPhone 12', perf: 'trung-cao', sense: { ads: 44, free: 58, gyro: 70, accel: 54 }, dpi: 455, ios: true, tip: 'DPI 455, giảm gyro 5% nếu cảm thấy nặng tâm.' },
+    { name: 'iPhone 12 mini', perf: 'trung', sense: { ads: 46, free: 60, gyro: 74, accel: 56 }, dpi: 450, ios: true, tip: 'DPI 450, màn hình nhỏ nên tăng ADS lên 48 để kéo chuẩn.' },
+    { name: 'iPhone 11 Pro', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 68, accel: 52 }, dpi: 458, ios: true, tip: 'DPI 458, tắt Lắc để hoàn tác, tăng độ nhạy vuốt +12%.' },
+    { name: 'iPhone 11 Pro Max', perf: 'trung-cao', sense: { ads: 40, free: 54, gyro: 66, accel: 50 }, dpi: 456, ios: true, tip: 'DPI 456, giữ nguyên, chỉnh trợ năng nếu cần.' },
+    { name: 'iPhone 11', perf: 'trung', sense: { ads: 48, free: 62, gyro: 76, accel: 60 }, dpi: 450, ios: true, tip: 'DPI 450, tăng free look lên 65 nếu kéo chậm.' },
+    { name: 'iPhone XS Max', perf: 'trung-cao', sense: { ads: 44, free: 58, gyro: 72, accel: 56 }, dpi: 458, ios: true, tip: 'DPI 458, giảm gyro 8% vì cảm biến cũ.' },
+    { name: 'iPhone XS', perf: 'trung', sense: { ads: 46, free: 60, gyro: 74, accel: 58 }, dpi: 455, ios: true, tip: 'DPI 455, tăng ADS nếu cảm thấy thiếu.' },
+    { name: 'iPhone XR', perf: 'trung', sense: { ads: 50, free: 64, gyro: 78, accel: 62 }, dpi: 448, ios: true, tip: 'DPI 448, chỉnh trợ năng > tăng độ nhạy +15%.' },
+    { name: 'iPhone X', perf: 'trung', sense: { ads: 48, free: 62, gyro: 76, accel: 60 }, dpi: 458, ios: true, tip: 'DPI 458, tắt hiệu ứng chuyển động.' },
+    { name: 'iPhone 8 Plus', perf: 'trung-thấp', sense: { ads: 54, free: 68, gyro: 82, accel: 66 }, dpi: 440, ios: true, tip: 'DPI 440, tăng free look lên 72 để kéo mượt.' },
+    { name: 'iPhone 8', perf: 'trung-thấp', sense: { ads: 56, free: 70, gyro: 84, accel: 68 }, dpi: 435, ios: true, tip: 'DPI 435, giảm gyro nếu rung.' },
+    { name: 'iPhone 7 Plus', perf: 'trung-thấp', sense: { ads: 58, free: 72, gyro: 86, accel: 70 }, dpi: 430, ios: true, tip: 'DPI 430, tăng ADS lên 62 để bù trễ.' },
+    { name: 'iPhone 7', perf: 'thấp', sense: { ads: 62, free: 76, gyro: 90, accel: 74 }, dpi: 425, ios: true, tip: 'DPI 425, giảm đồ họa để tăng FPS.' },
+    { name: 'iPhone SE (2020)', perf: 'thấp', sense: { ads: 60, free: 74, gyro: 88, accel: 72 }, dpi: 420, ios: true, tip: 'DPI 420, tăng free look nếu kéo chậm.' },
+    { name: 'iPhone SE (2016)', perf: 'thấp', sense: { ads: 68, free: 82, gyro: 96, accel: 78 }, dpi: 400, ios: true, tip: 'DPI 400, chỉnh trợ năng để tăng độ nhạy.' },
+
+    // ---- IPAD ----
+    { name: 'iPad Pro M4', perf: 'cao', sense: { ads: 26, free: 38, gyro: 48, accel: 34 }, dpi: 264, ios: true, tip: 'DPI 264, màn hình lớn nên giảm gyro.' },
+    { name: 'iPad Pro M2', perf: 'cao', sense: { ads: 28, free: 40, gyro: 50, accel: 36 }, dpi: 265, ios: true, tip: 'DPI 265, tăng free look nếu kéo chậm.' },
+    { name: 'iPad Air M1', perf: 'cao', sense: { ads: 30, free: 42, gyro: 52, accel: 38 }, dpi: 264, ios: true, tip: 'DPI 264, giữ nguyên, chỉnh trợ năng nếu cần.' },
+    { name: 'iPad Air 4', perf: 'trung-cao', sense: { ads: 34, free: 46, gyro: 56, accel: 42 }, dpi: 260, ios: true, tip: 'DPI 260, tăng ADS lên 36 nếu cảm thấy chậm.' },
+    { name: 'iPad mini 6', perf: 'trung-cao', sense: { ads: 36, free: 48, gyro: 58, accel: 44 }, dpi: 260, ios: true, tip: 'DPI 260, màn hình nhỏ, tăng free look lên 52.' },
+
+    // ---- SAMSUNG GALAXY ----
+    { name: 'Galaxy S24 Ultra', perf: 'cao', sense: { ads: 32, free: 46, gyro: 56, accel: 40 }, dpi: 500, ios: false, tip: 'DPI 500, tắt Adaptive refresh, set 120Hz.' },
+    { name: 'Galaxy S24 Plus', perf: 'cao', sense: { ads: 34, free: 48, gyro: 58, accel: 42 }, dpi: 490, ios: false, tip: 'DPI 490, giảm gyro nếu rung.' },
+    { name: 'Galaxy S24', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 485, ios: false, tip: 'DPI 485, tăng free look lên 54.' },
+    { name: 'Galaxy S23 Ultra', perf: 'cao', sense: { ads: 34, free: 48, gyro: 58, accel: 42 }, dpi: 490, ios: false, tip: 'DPI 490, tối ưu Game Booster.' },
+    { name: 'Galaxy S23 Plus', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 485, ios: false, tip: 'DPI 485, giữ nguyên.' },
+    { name: 'Galaxy S23', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 480, ios: false, tip: 'DPI 480, tăng ADS nếu cần.' },
+    { name: 'Galaxy S22 Ultra', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 488, ios: false, tip: 'DPI 488, giảm gyro 5%.' },
+    { name: 'Galaxy S22 Plus', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 485, ios: false, tip: 'DPI 485, tăng free look nếu kéo chậm.' },
+    { name: 'Galaxy S22', perf: 'cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 480, ios: false, tip: 'DPI 480, giữ nguyên.' },
+    { name: 'Galaxy S21 Ultra', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 485, ios: false, tip: 'DPI 485, tắt RAM Plus.' },
+    { name: 'Galaxy S21 Plus', perf: 'trung-cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 480, ios: false, tip: 'DPI 480, tăng ADS lên 44.' },
+    { name: 'Galaxy S21', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 66, accel: 50 }, dpi: 478, ios: false, tip: 'DPI 478, giảm gyro nếu rung.' },
+    { name: 'Galaxy S20 Ultra', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 68, accel: 52 }, dpi: 480, ios: false, tip: 'DPI 480, tăng free look.' },
+    { name: 'Galaxy S20 Plus', perf: 'trung', sense: { ads: 44, free: 58, gyro: 70, accel: 54 }, dpi: 478, ios: false, tip: 'DPI 478, giữ nguyên.' },
+    { name: 'Galaxy S20', perf: 'trung', sense: { ads: 46, free: 60, gyro: 72, accel: 56 }, dpi: 475, ios: false, tip: 'DPI 475, tăng ADS nếu cần.' },
+
+    // ---- GALAXY A SERIES ----
+    { name: 'Galaxy A55', perf: 'trung', sense: { ads: 46, free: 60, gyro: 74, accel: 58 }, dpi: 440, ios: false, tip: 'DPI 440, bật Game Booster.' },
+    { name: 'Galaxy A54', perf: 'trung', sense: { ads: 48, free: 62, gyro: 76, accel: 60 }, dpi: 438, ios: false, tip: 'DPI 438, tăng free look lên 66.' },
+    { name: 'Galaxy A53', perf: 'trung', sense: { ads: 50, free: 64, gyro: 78, accel: 62 }, dpi: 435, ios: false, tip: 'DPI 435, giảm gyro 5%.' },
+    { name: 'Galaxy A52', perf: 'trung-thấp', sense: { ads: 52, free: 66, gyro: 80, accel: 64 }, dpi: 430, ios: false, tip: 'DPI 430, tăng ADS lên 56.' },
+    { name: 'Galaxy A34', perf: 'trung-thấp', sense: { ads: 54, free: 68, gyro: 82, accel: 66 }, dpi: 425, ios: false, tip: 'DPI 425, giữ nguyên.' },
+    { name: 'Galaxy A33', perf: 'trung-thấp', sense: { ads: 56, free: 70, gyro: 84, accel: 68 }, dpi: 420, ios: false, tip: 'DPI 420, tăng free look.' },
+    { name: 'Galaxy A14', perf: 'thấp', sense: { ads: 60, free: 74, gyro: 88, accel: 72 }, dpi: 410, ios: false, tip: 'DPI 410, giảm đồ họa để tăng FPS.' },
+    { name: 'Galaxy A13', perf: 'thấp', sense: { ads: 62, free: 76, gyro: 90, accel: 74 }, dpi: 405, ios: false, tip: 'DPI 405, tăng ADS lên 66.' },
+    { name: 'Galaxy A12', perf: 'thấp', sense: { ads: 66, free: 80, gyro: 94, accel: 78 }, dpi: 400, ios: false, tip: 'DPI 400, tối ưu cảm ứng trong cài đặt.' },
+    { name: 'Galaxy A11', perf: 'thấp', sense: { ads: 70, free: 84, gyro: 98, accel: 82 }, dpi: 395, ios: false, tip: 'DPI 395, giảm gyro nếu rung.' },
+
+    // ---- REDMI / XIAOMI ----
+    { name: 'Redmi Note 13 Pro+', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 420, ios: false, tip: 'DPI 420, bật Game Turbo, 120Hz.' },
+    { name: 'Redmi Note 13 Pro', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 418, ios: false, tip: 'DPI 418, tăng free look lên 56.' },
+    { name: 'Redmi Note 13', perf: 'trung', sense: { ads: 44, free: 58, gyro: 70, accel: 56 }, dpi: 410, ios: false, tip: 'DPI 410, giảm gyro 5%.' },
+    { name: 'Redmi Note 12 Turbo', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 415, ios: false, tip: 'DPI 415, tối ưu Snapdragon 7+ Gen 2.' },
+    { name: 'Redmi Note 12 Pro+', perf: 'trung-cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 412, ios: false, tip: 'DPI 412, tăng ADS lên 44.' },
+    { name: 'Redmi Note 12 Pro', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 66, accel: 50 }, dpi: 410, ios: false, tip: 'DPI 410, giữ nguyên.' },
+    { name: 'Redmi Note 12', perf: 'trung', sense: { ads: 46, free: 60, gyro: 74, accel: 58 }, dpi: 405, ios: false, tip: 'DPI 405, tắt MIUI Optimization.' },
+    { name: 'Redmi Note 11 Pro+', perf: 'trung', sense: { ads: 44, free: 58, gyro: 72, accel: 56 }, dpi: 410, ios: false, tip: 'DPI 410, tăng free look.' },
+    { name: 'Redmi Note 11 Pro', perf: 'trung', sense: { ads: 46, free: 60, gyro: 74, accel: 58 }, dpi: 408, ios: false, tip: 'DPI 408, giảm gyro nếu rung.' },
+    { name: 'Redmi Note 11', perf: 'trung-thấp', sense: { ads: 50, free: 64, gyro: 78, accel: 62 }, dpi: 400, ios: false, tip: 'DPI 400, tăng ADS lên 54.' },
+    { name: 'Redmi Note 10 Pro', perf: 'trung', sense: { ads: 48, free: 62, gyro: 76, accel: 60 }, dpi: 405, ios: false, tip: 'DPI 405, bật Game Turbo.' },
+    { name: 'Redmi Note 10', perf: 'trung-thấp', sense: { ads: 54, free: 68, gyro: 82, accel: 66 }, dpi: 398, ios: false, tip: 'DPI 398, tăng free look.' },
+    { name: 'Redmi Note 9 Pro', perf: 'trung-thấp', sense: { ads: 56, free: 70, gyro: 84, accel: 68 }, dpi: 395, ios: false, tip: 'DPI 395, giảm đồ họa.' },
+    { name: 'Redmi Note 9', perf: 'thấp', sense: { ads: 60, free: 74, gyro: 88, accel: 72 }, dpi: 390, ios: false, tip: 'DPI 390, tăng ADS lên 64.' },
+    { name: 'Redmi 12', perf: 'thấp', sense: { ads: 64, free: 78, gyro: 92, accel: 76 }, dpi: 385, ios: false, tip: 'DPI 385, tối ưu cảm ứng.' },
+    { name: 'Redmi 10C', perf: 'thấp', sense: { ads: 66, free: 80, gyro: 94, accel: 78 }, dpi: 380, ios: false, tip: 'DPI 380, tăng độ nhạy trong game.' },
+    { name: 'Redmi 9', perf: 'thấp', sense: { ads: 70, free: 84, gyro: 98, accel: 82 }, dpi: 375, ios: false, tip: 'DPI 375, giảm gyro nếu rung.' },
+
+    // ---- XIAOMI (non-Redmi) ----
+    { name: 'Xiaomi 13 Pro', perf: 'cao', sense: { ads: 34, free: 48, gyro: 58, accel: 42 }, dpi: 500, ios: false, tip: 'DPI 500, tối ưu Snapdragon 8 Gen 2.' },
+    { name: 'Xiaomi 13', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 490, ios: false, tip: 'DPI 490, tăng free look.' },
+    { name: 'Xiaomi 12 Pro', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 485, ios: false, tip: 'DPI 485, giảm gyro 5%.' },
+    { name: 'Xiaomi 12', perf: 'cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 480, ios: false, tip: 'DPI 480, giữ nguyên.' },
+    { name: 'Xiaomi 11T Pro', perf: 'cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 480, ios: false, tip: 'DPI 480, bật 120Hz.' },
+    { name: 'Xiaomi 11T', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 66, accel: 50 }, dpi: 475, ios: false, tip: 'DPI 475, tăng ADS.' },
+    { name: 'Xiaomi Mi 11 Ultra', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 490, ios: false, tip: 'DPI 490, tối ưu cảm ứng.' },
+    { name: 'Xiaomi Mi 11', perf: 'cao', sense: { ads: 38, free: 52, gyro: 62, accel: 46 }, dpi: 485, ios: false, tip: 'DPI 485, giảm gyro.' },
+
+    // ---- POCO ----
+    { name: 'Poco F5', perf: 'cao', sense: { ads: 36, free: 50, gyro: 60, accel: 44 }, dpi: 420, ios: false, tip: 'DPI 420, tối ưu Snapdragon 7+ Gen 2.' },
+    { name: 'Poco F4', perf: 'trung-cao', sense: { ads: 40, free: 54, gyro: 64, accel: 48 }, dpi: 415, ios: false, tip: 'DPI 415, tăng free look.' },
+    { name: 'Poco F3', perf: 'trung-cao', sense: { ads: 42, free: 56, gyro: 66, accel: 50 }, dpi:
